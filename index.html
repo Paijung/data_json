@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajar data json</title>
+    <style>
+        .project-card {
+            padding: 50px;
+            background-color: brown;
+            width: 100px;
+            border-radius: 10px;
+            color: white;
+            font-family: system-ui;
+        }
+        #Cards {
+            display: grid;
+            grid-template-columns: repeat(5, 0fr);
+            gap: 20px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="Cards"></div>
+    <script>
+        const cardsContainer = document.getElementById("Cards");
+
+        fetch("cards.json")
+        .then(res => res.json())
+        .then(cards => {
+            cards.forEach(card => {
+                const theCard = document.createElement("div");
+                theCard.classList.add("project-card");
+                theCard.innerHTML = `
+                <h2>${card.judul}</h2>
+                <p>${card.isi}</p>
+                <p>tahun: ${card.tahun}</p>
+                `;
+                cardsContainer.appendChild(theCard)
+            });
+        })
+    </script>
+    
+</body>
+</html>
